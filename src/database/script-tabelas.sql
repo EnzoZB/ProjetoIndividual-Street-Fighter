@@ -16,17 +16,17 @@ CREATE TABLE personagem (
 
 CREATE TABLE luta (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    resultado VARCHAR(45) NOT NULL,
-    nomeRival VARCHAR(50) NOT NULL,
-    data_partida DATE NOT NULL,
+    resultado VARCHAR(45),
+    data_partida DATE,
     fkUsuario INT NOT NULL,
+    fkRival INT NOT NULL,
     fkPersonagem_seu INT NOT NULL,
     fkPersonagem_rival INT NOT NULL,
-    FOREIGN KEY (fkUsuario) REFERENCES usuario(id),
-    FOREIGN KEY (fkPersonagem_seu) REFERENCES personagem(id),
-    FOREIGN KEY (fkPersonagem_rival) REFERENCES personagem(id)
+    CONSTRAINT fkLutaUsuario FOREIGN KEY (fkUsuario) REFERENCES usuario(id),
+    CONSTRAINT fkLutaRival FOREIGN KEY (fkRival) REFERENCES usuario(id),
+    CONSTRAINT fkLutaPersonagemSeu FOREIGN KEY (fkPersonagem_seu) REFERENCES personagem(id),
+    CONSTRAINT fkLutaPersonagemRival FOREIGN KEY (fkPersonagem_rival) REFERENCES personagem(id)
 );
-
 
 INSERT INTO personagem (nome) VALUES 
 ('Ryu'),       -- ID 1
@@ -42,5 +42,3 @@ INSERT INTO personagem (nome) VALUES
 ('Sagat'),     -- ID 11
 ('M. Bison');  -- ID 12
 
-SELECT * FROM luta;
-SELECT * FROM usuario;
