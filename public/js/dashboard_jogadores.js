@@ -31,6 +31,27 @@ function carregarKpiMaiorFregues() {
         });
 }
 
+function carregarKpiTotalRivais() {
+    var idUsuarioLogado = sessionStorage.ID_USUARIO || 1;
+
+    fetch(`/rivais/kpi-total-rivais/${idUsuarioLogado}`)
+        .then(function (resposta) {
+            if (resposta.status == 204) {
+                console.log("Nenhuma partida encontrada para Total de Rivais.");
+            } else if (resposta.ok) {
+                resposta.json().then(function (dados) {
+                    document.getElementById("kpi_total_rivais").innerHTML = dados.totalRivais;
+                    document.getElementById("kpi_total_lutas").innerHTML = dados.totalPartidas;
+                });
+            } else {
+                console.error("Erro na API da KPI Total de Rivais");
+            }
+        })
+        .catch(function (erro) {
+            console.error(`Erro na requisição da KPI Total de Rivais: ${erro.message}`);
+        });
+}
+
 function carregarKpiPiorAlgoz() {
     var idUsuarioLogado = sessionStorage.ID_USUARIO || 1;
 
@@ -73,13 +94,13 @@ function buscarDadosGraficoRosca() {
             if (respostaBackEnd.ok) {
 
                 respostaBackEnd.json().then(function (dadosGrafico) {
-                    
+
                     var labelsRivais = [];
                     var dadosQuantidade = [];
 
                     for (var i = 0; i < dadosGrafico.length; i++) {
                         var registro = dadosGrafico[i];
-                        
+
                         labelsRivais.push(registro.nomeRivais);
                         dadosQuantidade.push(registro.totalPartidasRival);
                     }
@@ -110,33 +131,33 @@ function desenharGraficoRoscaRival(labelsRivais, dadosQuantidade) {
     }
 
     graficoRoscaAtual = new Chart(ctx, {
-        type: 'doughnut', 
+        type: 'doughnut',
         data: {
             labels: labelsRivais,
             datasets: [{
                 label: 'Top 5 Rivais',
                 data: dadosQuantidade,
-                
+
                 backgroundColor: [
                     '#E63946',
-                    '#457B9D', 
-                    '#F4A261', 
+                    '#457B9D',
+                    '#F4A261',
                     '#2A9D8F',
-                    '#8338EC'  
+                    '#8338EC'
                 ],
 
-                borderColor: '#121212', 
+                borderColor: '#121212',
                 borderWidth: 2
             }]
         },
         options: {
             responsive: true,
-            maintainAspectRatio: false, 
+            maintainAspectRatio: false,
             plugins: {
                 legend: {
                     position: 'bottom',
                     labels: {
-                        color: '#ffffff', 
+                        color: '#ffffff',
                         padding: 20,
                         font: {
                             family: "'Arial', sans-serif",
@@ -200,19 +221,19 @@ function desenharGraficoBarras(labelsRivais, dadosVitorias, dadosDerrotas) {
                 {
                     label: 'Minhas Vitórias',
                     data: dadosVitorias,
-                    backgroundColor: '#3B82F6', 
+                    backgroundColor: '#3B82F6',
                     borderWidth: 0
                 },
                 {
                     label: 'Derrotas',
                     data: dadosDerrotas,
-                    backgroundColor: '#E63946', 
+                    backgroundColor: '#E63946',
                     borderWidth: 0
                 }
             ]
         },
         options: {
-            indexAxis: 'y', 
+            indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
@@ -232,7 +253,7 @@ function desenharGraficoBarras(labelsRivais, dadosVitorias, dadosDerrotas) {
                 x: {
                     ticks: {
                         color: '#b0bac2',
-                        precision: 0 
+                        precision: 0
                     },
                     grid: {
                         color: '#222222'
@@ -257,6 +278,7 @@ function desenharGraficoBarras(labelsRivais, dadosVitorias, dadosDerrotas) {
 window.onload = function () {
     carregarKpiMaiorFregues();
     carregarKpiPiorAlgoz();
+    carregarKpiTotalRivais();
     buscarDadosGraficoRosca();
     buscarDadosGraficoBarras();
 };
