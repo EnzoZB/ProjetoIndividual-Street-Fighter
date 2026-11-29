@@ -19,6 +19,16 @@ function buscarKpiMaiorFregues(idUsuarioLogado) {
     return database.executar(instrucaoSql);
 }
 
+function buscarKpiTotalRivais(idUsuarioLogado) {
+    var instrucaoSql = `
+        SELECT COUNT(DISTINCT fkRival)  AS totalRivais, COUNT(id) AS totalPartidas
+        FROM luta
+        WHERE fkUsuario = ${idUsuarioLogado};
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 function buscarKpiPiorAlgoz(idUsuarioLogado) {
     var instrucaoSql = `
         SELECT u.nickname AS nomeAlgoz, COUNT(l.id) AS totalPartidasRival,
@@ -54,7 +64,7 @@ function buscarTop5Rivais(idUsuarioLogado) {
     return database.executar(instrucaoSql);
 }
 
-function buscarTop5RivaisBarras (idUsuarioLogado) {
+function buscarTop5RivaisBarras(idUsuarioLogado) {
     var instrucaoSql = `
     SELECT u.nickname AS 'nomeRivais',
     SUM(CASE 
@@ -73,7 +83,7 @@ function buscarTop5RivaisBarras (idUsuarioLogado) {
     ORDER BY COUNT(l.id) DESC
     LIMIT 5;
     `;
-    
+
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 
@@ -81,6 +91,7 @@ function buscarTop5RivaisBarras (idUsuarioLogado) {
 
 module.exports = {
     buscarKpiMaiorFregues,
+    buscarKpiTotalRivais,
     buscarKpiPiorAlgoz,
     buscarTop5Rivais,
     buscarTop5RivaisBarras

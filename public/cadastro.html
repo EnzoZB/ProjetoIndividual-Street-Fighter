@@ -158,7 +158,7 @@
     }
 
     if (
-        senhaVar.length <= 8 ||
+        senhaVar.length < 8 ||
         !temMaiuscula ||
         !temMinuscula ||
         !temNumero ||
@@ -167,7 +167,7 @@
     ) {
         finalizarAguardar(
             "Senha inválida! Ela deve conter:<br>" +
-            "• Mais de 8 caracteres<br>" +
+            "• Pelo menos 8 caracteres<br>" +
             "• Pelo menos 1 letra maiúscula<br>" +
             "• Pelo menos 1 letra minúscula<br>" +
             "• Pelo menos 1 número<br>" +
