@@ -7,6 +7,10 @@ router.get("/kpi-maior-fregues/:idUsuario", function (req, res) {
     rivalController.buscarKpiMaiorFregues(req, res);
 });
 
+router.get("/kpi-total-rivais/:idUsuario", function (req, res) {
+    rivalController.buscarKpiTotalRivais(req, res);
+});
+
 router.get("/kpi-pior-algoz/:idUsuario", function (req, res) {
     rivalController.buscarKpiPiorAlgoz(req, res);
 });
