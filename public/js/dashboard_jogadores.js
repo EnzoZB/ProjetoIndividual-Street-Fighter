@@ -276,6 +276,7 @@ function desenharGraficoBarras(labelsRivais, dadosVitorias, dadosDerrotas) {
 }
 
 window.onload = function () {
+    validarSessao();
     carregarKpiMaiorFregues();
     carregarKpiPiorAlgoz();
     carregarKpiTotalRivais();

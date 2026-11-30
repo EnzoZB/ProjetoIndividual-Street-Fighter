@@ -291,6 +291,7 @@ function desenharGraficoLinhas(mesesLabels, datasetsProntos) {
 
 
 window.onload = function () {
+    validarSessao();
     carregarKpiPersonagemPreferido();
     carregarKpiWinRate();
     carregarKpiNemesis();
