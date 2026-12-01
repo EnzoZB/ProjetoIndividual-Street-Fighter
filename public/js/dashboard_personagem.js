@@ -127,7 +127,7 @@ function buscarDadosGraficoRosca() {
         });
 }
 
-// Variável global para guardar a instância do gráfico e evitar sobreposição
+
 var graficoRoscaAtual = null;
 
 function desenharGraficoRosca(labelsPersonagens, dadosQuantidade) {
